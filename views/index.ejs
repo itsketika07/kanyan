@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+
+  <%- include('partials/nav') %>
+
+  <main>
+
+    <!-- ─── Hero Section ──────────────────────────────────────────────── -->
+    <section class="hero" id="home" aria-label="Hero">
+      <div class="hero__overlay"></div>
+      <img
+        src="/images/hero.jpg"
+        alt="A serene, curated wellness flat-lay representing the Kanyan brand"
+        class="hero__image"
+      />
+      <div class="hero__content">
+        <p class="hero__eyebrow">Welcome to Kanyan.in</p>
+        <h1 class="hero__heading">Curating Calmness.</h1>
+        <p class="hero__subheading">
+          Personalized ritual kits and calming experiences<br />
+          crafted for women and mothers.
+        </p>
+        <a href="#products" class="btn btn--primary">Explore Our Kits</a>
+      </div>
+    </section>
+
+    <!-- ─── About Section ─────────────────────────────────────────────── -->
+    <section class="about section" id="about" aria-labelledby="about-heading">
+      <div class="container about__inner">
+        <div class="about__text">
+          <span class="section-label">About Us</span>
+          <h2 class="section-heading" id="about-heading">
+            Calm is not a luxury.<br />It is a necessity.
+          </h2>
+          <p>
+            Kanyan.in is a wellness brand built for women who carry the world
+            in their hands — mothers, caregivers, and seekers of stillness in
+            the middle of everything.
+          </p>
+          <p>
+            We curate personalized ritual kits — thoughtful collections of
+            calming teas, aromatherapy blends, journaling tools, and mindful
+            care products — designed to help you find balance and clarity in
+            your daily life.
+          </p>
+          <p>
+            Every kit is a quiet invitation to pause, breathe, and return to
+            yourself.
+          </p>
+          <a href="#products" class="btn btn--secondary">See Our Products</a>
+        </div>
+        <div class="about__image-wrap">
+          <img
+            src="/images/about.jpg"
+            alt="A woman holding a Kanyan ritual kit surrounded by botanicals"
+            class="about__image"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Products / Gallery Section ───────────────────────────────── -->
+    <section class="products section section--tinted" id="products" aria-labelledby="products-heading">
+      <div class="container">
+        <span class="section-label">Our Offerings</span>
+        <h2 class="section-heading" id="products-heading">
+          Rituals Made for You
+        </h2>
+        <p class="section-intro">
+          Each Kanyan kit is hand-curated with intention — blending ancient
+          wellness wisdom with modern self-care.
+        </p>
+
+        <div class="products__grid">
+
+          <article class="product-card">
+            <div class="product-card__image-wrap">
+              <img src="/images/product-1.jpg" alt="Kanyan Calm Morning Kit" loading="lazy" />
+            </div>
+            <div class="product-card__body">
+              <h3>Calm Morning Kit</h3>
+              <p>Start your day gently with our signature morning ritual — herbal teas, a scented candle, and a guided journal prompt.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__image-wrap">
+              <img src="/images/product-2.jpg" alt="Kanyan Restore Evening Kit" loading="lazy" />
+            </div>
+            <div class="product-card__body">
+              <h3>Restore Evening Kit</h3>
+              <p>Wind down with care. A curated blend of relaxing botanicals, a sleep mist, and a gratitude card to close your day.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__image-wrap">
+              <img src="/images/product-3.jpg" alt="Kanyan Mama Ritual Kit" loading="lazy" />
+            </div>
+            <div class="product-card__body">
+              <h3>Mama Ritual Kit</h3>
+              <p>Made with love for mothers — a gentle reminder that you deserve nourishment too. Includes a self-care guide just for you.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Brand Gallery Section ─────────────────────────────────────── -->
+    <section class="gallery section" aria-label="Brand gallery">
+      <div class="container">
+        <div class="gallery__grid">
+          <img src="/images/brand-1.jpg" alt="Kanyan brand moment — botanicals and calm" loading="lazy" />
+          <img src="/images/brand-2.jpg" alt="Kanyan brand moment — ritual in progress" loading="lazy" />
+          <img src="/images/brand-3.jpg" alt="Kanyan brand moment — morning light" loading="lazy" />
+          <img src="/images/brand-4.jpg" alt="Kanyan brand moment — a moment of stillness" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Contact Section ───────────────────────────────────────────── -->
+    <section class="contact section section--tinted" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact__inner">
+
+        <div class="contact__info">
+          <span class="section-label">Say Hello</span>
+          <h2 class="section-heading" id="contact-heading">
+            We'd love to hear from you.
+          </h2>
+          <p>
+            Whether you have a question about our kits, want to collaborate,
+            or simply want to share your Kanyan experience — reach out.
+          </p>
+          <p><a href="mailto:hello@kanyan.in">hello@kanyan.in</a></p>
+        </div>
+
+        <!-- Contact form — submits to POST /contact -->
+        <form class="contact__form" action="/contact" method="POST" novalidate>
+
+          <% if (message === 'success') { %>
+            <div class="form-alert form-alert--success" role="alert">
+              Thank you! Your message has been received. We'll be in touch soon.
+            </div>
+          <% } else if (message === 'error') { %>
+            <div class="form-alert form-alert--error" role="alert">
+              Something went wrong. Please check your details and try again.
+            </div>
+          <% } %>
+
+          <div class="form-group">
+            <label for="name">Your Name <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g. Priya Sharma"
+              required
+              maxlength="100"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="e.g. priya@example.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Tell us what's on your mind…"
+              required
+              maxlength="2000"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Send Message</button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <!-- Main JavaScript -->
+  <script src="/js/main.js"></script>
+
+</body>
+</html>

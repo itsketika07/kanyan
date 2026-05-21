@@ -1,0 +1,19 @@
+I need to create a professional and visually appealing landing page for my website Kanyan.in using Node.js. The page should have the following components: a navigation menu (including links like Home, About, Products, Contact), a hero section with a large, inviting image and tagline, a section describing what Kanyan.in is about (including the spiel we’ve discussed), a few curated images that reflect the brand, and a footer with contact info and social media links.
+
+
+
+The site should be fully responsive, ensuring it looks good on mobile and desktop devices. Please implement this using a clean Node.js structure, and ensure all assets (images, CSS) are served properly. The code should be structured in a way that I can easily deploy it on GoDaddy’s host.beta.goDaddy.com platform. Also, add comments to explain key sections of the code so that I can maintain or update it later.
+
+
+
+Be sure to include best practices for Node.js web development, such as modularization of routes, usage of environment variables, and secure handling of data. Finally, ensure that the code is ready to import from GitHub and is easy to deploy, so I can update my landing page as needed
+
+Answers : 
+
+Kanyan.in is a wellness brand that curates personalized ritual kits and calming experiences to help women 
+and mothers find balance and clarity in their daily lives. Our tagline: “Curating Calmness.”
+
+ For question two, I’d say go with EJS or Handlebars. 
+
+
+

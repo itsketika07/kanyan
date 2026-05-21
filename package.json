@@ -1,0 +1,28 @@
+{
+  "name": "kanyan",
+  "version": "1.0.0",
+  "description": "For a new website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itsketika07/kanyan.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/itsketika07/kanyan/issues"
+  },
+  "homepage": "https://github.com/itsketika07/kanyan#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.1.0"
+  }
+}
